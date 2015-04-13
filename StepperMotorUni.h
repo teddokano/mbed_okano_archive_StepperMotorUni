@@ -2,10 +2,10 @@
  *
  *  @class   StepperMotorUni
  *  @author  Tedd OKANO
- *  @version 1.0
- *  @date    19-Jun-2014
+ *  @version 1.0.1
+ *  @date    14-Apr-2015
  *
- *  Copyright: 2010, 2014 Tedd OKANO
+ *  Copyright: 2010, 2014, 2015 Tedd OKANO
  *  Released under the Apache 2 license License
  *
  *  The library that controls stepper motor via motor driver chip
@@ -34,6 +34,8 @@
  * 
  *  version 0.51(27-Nov-2010)   //  initial version (un-published)
  *  version 0.6 (15-Jan-2014)   //  compatible to LPC1768, LPC11U24 and LPC1114 targets
+ *  version 1.0 (19-Jun-2014)   //  version 1.0 release
+ *  version 1.0.1 (14-Apr-2015) //  API document correction
  */
 
 #ifndef    MBED_STEPPERMOTOR_UNIPOLAR
@@ -161,7 +163,7 @@ public:
 
     /** Interface for opertion phase mode setting
      *
-     *  @param v pulse per second : lower number makes the turn slower (default = 100)
+     *  @param v Driving phase mode change : ONE_PHASE (default), TWO_PHASE or HALFSTEP
      */
     void set_operation_phase_mode( OperationPhaseMode v );
 
