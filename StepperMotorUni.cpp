@@ -277,8 +277,8 @@ void StepperMotorUni::motor_maintain( void ) {
 //printf( "%d>>>%d\r\n", current_pos, target_pos );
 
     if ( speed_rate != 1.0 ) {
-//        t.detach();
-//        t.attach( this, &StepperMotorUni::motor_maintain, ((1.0 / (float)pps)) / speed_rate );
+        t.detach();
+        t.attach( this, &StepperMotorUni::motor_maintain, ((1.0 / (float)pps)) / speed_rate );
     }
 
     if ( target_pos == current_pos ) {

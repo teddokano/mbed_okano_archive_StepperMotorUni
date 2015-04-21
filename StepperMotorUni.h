@@ -234,7 +234,17 @@ public:
      */
     void set_steps_per_rotate( int steps );
 
+    /** Setting for ramp control
+     *
+     *  This function enables the ramp-up and ramp-down of the motor behavior
+     *
+     *  @param initial_speed_rate speed rate. if the pps was set to 50pps and 
+     *    initial_speed_rate is given like 0.1, the ramp-up-start and ramp-dowm-end 
+     *    speed will be 5pps (= 0.1 * 50pps)
+     *  @param ramp_steps the steps for ramp-up and ramp-down. 
+     */
     void set_ramp_control( float initial_speed_rate, int ramp_steps );
+    
 private:
 
     Ticker      t;
