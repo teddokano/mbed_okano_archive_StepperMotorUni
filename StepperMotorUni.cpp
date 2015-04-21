@@ -2,10 +2,10 @@
  *
  *  @class   StepperMotorUni
  *  @author  Tedd OKANO
- *  @version 1.0
- *  @date    19-Jun-2014
+ *  @version 1.1
+ *  @date    21-Apr-2015
  *
- *  Copyright: 2010, 2014 Tedd OKANO
+ *  Copyright: 2010, 2014, 2015 Tedd OKANO
  *  Released under the Apache 2 license License
  *
  *  The library that controls stepper motor via motor driver chip
@@ -34,6 +34,9 @@
  * 
  *  version 0.51(27-Nov-2010)   //  initial version (un-published)
  *  version 0.6 (15-Jan-2014)   //  compatible to LPC1768, LPC11U24 and LPC1114 targets
+ *  version 1.0 (19-Jun-2014)   //  version 1.0 release
+ *  version 1.0.1 (14-Apr-2015) //  API document correction
+ *  version 1.1 (21-Apr-2015)   //  ramp control function enabled
  */
 
 #include "mbed.h"
