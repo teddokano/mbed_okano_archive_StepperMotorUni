@@ -2,8 +2,8 @@
  *
  *  @class   StepperMotorUni
  *  @author  Tedd OKANO
- *  @version 1.1.1
- *  @date    22-Apr-2015
+ *  @version 1.1.2
+ *  @date    27-Apr-2015
  *
  *  Copyright: 2010, 2014, 2015 Tedd OKANO
  *  Released under the Apache 2 license License
@@ -38,6 +38,7 @@
  *  version 1.0.1 (14-Apr-2015) //  API document correction
  *  version 1.1   (21-Apr-2015) //  ramp control function enabled
  *  version 1.1.1 (22-Apr-2015) //  fixed: find_home_position compatibility with ramp control feature
+ *  version 1.1.2 (27-Apr-2015) //  fixed: init_done behavior 
  */
 
 #include "mbed.h"
@@ -50,6 +51,7 @@ StepperMotorUni::StepperMotorUni(
     PinName out_D,
     PinName position_detect
 ) :
+    init_done( false ),
     motor_out( out_A, out_B, out_C, out_D ),
     position_detect_pin( position_detect ),
     rot_mode( SHORTEST ),
@@ -59,7 +61,6 @@ StepperMotorUni::StepperMotorUni(
     pos_offset( 0 ),
     target_pos( 0 ),
     max_pps( MAX_PPS ),
-    init_done( false ),
     pause( false ),
     power_ctrl( false ),
     ramp_init_speed_rate( 1.0 ),
@@ -117,6 +118,8 @@ int StepperMotorUni::find_home_position( PositionDetectPorarity edge )
         direction   = -1;
     else
         direction   = 1;
+
+    init_done   = false;
 
     if ( prev_rot == NO_WRAPAROUND ) {
 

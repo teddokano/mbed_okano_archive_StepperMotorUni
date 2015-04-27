@@ -2,8 +2,8 @@
  *
  *  @class   StepperMotorUni
  *  @author  Tedd OKANO
- *  @version 1.1.1
- *  @date    22-Apr-2015
+ *  @version 1.1.2
+ *  @date    27-Apr-2015
  *
  *  Copyright: 2010, 2014, 2015 Tedd OKANO
  *  Released under the Apache 2 license License
@@ -38,6 +38,7 @@
  *  version 1.0.1 (14-Apr-2015) //  API document correction
  *  version 1.1   (21-Apr-2015) //  ramp control function enabled
  *  version 1.1.1 (22-Apr-2015) //  fixed: find_home_position compatibility with ramp control feature
+ *  version 1.1.2 (27-Apr-2015) //  fixed: init_done behavior 
  */
 
 #ifndef    MBED_STEPPERMOTOR_UNIPOLAR
@@ -240,13 +241,15 @@ public:
      *
      *  This function enables the ramp-up and ramp-down of the motor behavior
      *
-     *  @param initial_speed_rate speed rate. if the pps was set to 50pps and 
-     *    initial_speed_rate is given like 0.1, the ramp-up-start and ramp-dowm-end 
+     *  @param initial_speed_rate speed rate. if the pps was set to 50pps and
+     *    initial_speed_rate is given like 0.1, the ramp-up-start and ramp-dowm-end
      *    speed will be 5pps (= 0.1 * 50pps)
-     *  @param ramp_steps the steps for ramp-up and ramp-down. 
+     *  @param ramp_steps the steps for ramp-up and ramp-down.
      */
     void set_ramp_control( float initial_speed_rate, int ramp_steps );
-    
+
+    int         init_done;
+
 private:
 
     Ticker      t;
@@ -267,7 +270,6 @@ private:
     int         target_pos;
     float       pps;
     float       max_pps;
-    int         init_done;
     int         pause;
     int         power_ctrl;
     float       ramp_init_speed_rate;
