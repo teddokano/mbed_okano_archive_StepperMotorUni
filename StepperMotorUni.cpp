@@ -2,10 +2,10 @@
  *
  *  @class   StepperMotorUni
  *  @author  Tedd OKANO
- *  @version 1.1.2
- *  @date    27-Apr-2015
+ *  @version 1.1.3
+ *  @date    13-Sep-2017
  *
- *  Copyright: 2010, 2014, 2015 Tedd OKANO
+ *  Copyright: 2010, 2014, 2015, 2017 Tedd OKANO
  *  Released under the Apache 2 license License
  *
  *  The library that controls stepper motor via motor driver chip
@@ -39,6 +39,7 @@
  *  version 1.1   (21-Apr-2015) //  ramp control function enabled
  *  version 1.1.1 (22-Apr-2015) //  fixed: find_home_position compatibility with ramp control feature
  *  version 1.1.2 (27-Apr-2015) //  fixed: init_done behavior 
+ *  version 1.1.3 (13-Sep-2017) //  fixed: keeping stopped position while power_ctrl is set false
  */
 
 #include "mbed.h"
