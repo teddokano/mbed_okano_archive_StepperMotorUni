@@ -288,7 +288,9 @@ void StepperMotorUni::motor_maintain( void )
     distance    = (distance < 0)? -distance : distance;
 
     if ( !distance ) {
-        motor_out   = power_ctrl ? 0 : 1;
+        if ( power_ctrl )
+            motor_out   = 0;
+            
         moved_steps = 0;
         return;
     }
